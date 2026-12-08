@@ -1,12 +1,39 @@
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/whoami.png">
-  <img src="./assets/whoami.gif" width="960" alt="A dark terminal answers $ whoami with Royal and Cybersecurity / Applied AI, beside a cyan contour pattern.">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/signal-trace.png">
+  <img src="./assets/signal-trace.gif" width="768" alt="@royalcyberops — a cyan pulse follows a branching trace, pauses at a node, and lights up a fingerprint.">
 </picture>
 
-I’m Royal. I build small Python tools to answer questions I run into while learning cybersecurity: What changed in this folder? What makes this email suspicious? I’m exploring how AI can help me investigate those questions and explain what I find.
+## Choose an investigation
 
-## Featured projects
+<details>
+<summary><strong>A file changed overnight. Which one?</strong></summary>
 
-- **[Ledger · File Integrity Monitor](https://github.com/royalcyberops/file-integrity-monitor)** compares SHA-256 hashes and keeps a searchable local timeline of file changes.
-- **[Trace · Phishing Email Analyzer](https://github.com/royalcyberops/phishing-email-analyzer)** inspects saved emails locally and shows the sender details, links, or attachment names behind each warning.
-- **[Windows JARVIS](https://github.com/royalcyberops/windows-jarvis)** ports a voice assistant to Windows 11, pairing a local Ollama model with ElevenLabs speech and Markdown memory.
+At 02:14, `settings.json` still measured 824 bytes. Its SHA-256 hash had changed.
+
+Open that path in Ledger’s timeline and compare the old and new hashes. The difference tells you the file’s contents changed even though its size stayed the same. You can review the change before accepting a new baseline.
+
+[Inspect file changes with Ledger →](https://github.com/royalcyberops/file-integrity-monitor)
+
+</details>
+
+<details>
+<summary><strong>This email looks convincing. What gives it away?</strong></summary>
+
+“Can you confirm tomorrow’s interview?” The fictional message comes from `jobs@campus.example`, but its Reply-To is `desk@intake.example`.
+
+Press Reply and your answer goes to a different domain. Open the saved email in Trace to see the two fields behind the warning. A recruiting service could explain the mismatch, so verify the reply address before sharing details.
+
+[Examine the email evidence with Trace →](https://github.com/royalcyberops/phishing-email-analyzer)
+
+</details>
+
+<details>
+<summary><strong>What happens after I speak to a local AI assistant?</strong></summary>
+
+Ask “What is a checksum?” and listen for the first sentence of the answer.
+
+Windows JARVIS passes the browser’s speech transcript to an ongoing local Ollama chat. It splits the response into sentences and sends them to ElevenLabs for speech. That’s where the local model hands its words to an external voice service.
+
+[Follow the voice pipeline in Windows JARVIS →](https://github.com/royalcyberops/windows-jarvis)
+
+</details>
